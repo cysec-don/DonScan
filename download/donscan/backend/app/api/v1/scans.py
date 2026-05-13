@@ -31,7 +31,7 @@ from app.schemas.scan import (
     ScanResultResponse,
     ScanResultSummary,
 )
-from app.schemas.common import APIResponse, PaginatedResponse, CreatorInfo, ScanStatus
+from app.schemas.common import APIResponse, PaginatedResponse, CreatorInfo
 
 logger = logging.getLogger(__name__)
 router = APIRouter()
@@ -123,6 +123,7 @@ async def execute_scan(scan_id: uuid.UUID) -> None:
             )
 
             # Store discovered assets
+            assets = []
             for host_data in scan_results.get("hosts", []):
                 asset = Asset(
                     ip_address=host_data.get("ip", ""),
@@ -133,9 +134,30 @@ async def execute_scan(scan_id: uuid.UUID) -> None:
                     scan_id=scan.id,
                 )
                 db.add(asset)
+                assets.append(asset)
+
+            # Flush assets to get their IDs for vulnerability linking
+            if assets:
+                await db.flush()
 
             # Store vulnerabilities from CVE engine
             for vuln_data in scan_results.get("vulnerabilities", []):
+                # Skip vulns without an asset_id (NOT NULL constraint)
+                asset_id = vuln_data.get("asset_id")
+                if asset_id is None and assets:
+                    # Try to match by IP from the vuln data
+                    vuln_ip = vuln_data.get("asset_ip")
+                    for a in assets:
+                        if vuln_ip and a.ip_address == vuln_ip:
+                            asset_id = a.id
+                            break
+                    # Fall back to first asset if still None
+                    if asset_id is None and assets:
+                        asset_id = assets[0].id
+                if asset_id is None:
+                    logger.warning(f"Skipping vuln {vuln_data.get('cve_id')}: no asset_id")
+                    continue
+
                 vuln = Vulnerability(
                     cve_id=vuln_data.get("cve_id"),
                     title=vuln_data.get("title", "Unknown"),
@@ -147,7 +169,7 @@ async def execute_scan(scan_id: uuid.UUID) -> None:
                     patch_available=vuln_data.get("patch_available", False),
                     references=vuln_data.get("references"),
                     scan_id=scan.id,
-                    asset_id=vuln_data.get("asset_id"),
+                    asset_id=asset_id,
                 )
                 db.add(vuln)
 

@@ -6,7 +6,6 @@ SQLAlchemy model for user accounts with role-based access control.
 Built by Cysec Don | cysecdon@gmail.com
 """
 
-import uuid
 from datetime import datetime, timezone
 
 from sqlalchemy import String, Boolean, DateTime, Enum as SQLEnum

@@ -15,7 +15,7 @@ class DonScanException(Exception):
     def __init__(
         self,
         message: str = "An error occurred",
-        code: str = "DONTSCAN_ERROR",
+        code: str = "DONSCAN_ERROR",
         status_code: int = 500,
         details: Optional[dict[str, Any]] = None,
     ):

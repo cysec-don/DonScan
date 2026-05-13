@@ -1,7 +1,8 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+# DonScan — Intelligent Vulnerability Discovery Platform
+# Built by Cysec Don | cysecdon@gmail.com
 
-# dependencies
-node_modules
+# ── Dependencies ──────────────────────────────────────────────────
+node_modules/
 /.pnp
 .pnp.*
 .yarn/*
@@ -9,46 +10,74 @@ node_modules
 !.yarn/plugins
 !.yarn/releases
 !.yarn/versions
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+.eggs/
 
-# testing
+# ── Testing ──────────────────────────────────────────────────────
 /coverage
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
 
-# next.js
+# ── Next.js ──────────────────────────────────────────────────────
 /.next/
 /out/
 
-# production
-/build
+# ── Python ───────────────────────────────────────────────────────
+venv/
+.venv/
+env/
+*.egg
 
-# misc
+# ── Database ─────────────────────────────────────────────────────
+*.db
+*.sqlite3
+db/custom.db
+
+# ── Environment ──────────────────────────────────────────────────
+.env
+.env.local
+.env.*.local
+
+# ── IDE ──────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ── OS ───────────────────────────────────────────────────────────
 .DS_Store
-*.pem
+Thumbs.db
 
-# debug
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-.pnpm-debug.log*
-
-# env files (can opt-in for committing if needed)
-.env*
-
-# vercel
-.vercel
-
-
-# typescript
-*.tsbuildinfo
-next-env.d.ts
-local-*
-.claude
-.z-ai-config
+# ── Logs ─────────────────────────────────────────────────────────
 *.log
 dev.log
 dev.out.log
+server.log
+
+# ── Build Artifacts ──────────────────────────────────────────────
+*.tsbuildinfo
+next-env.d.ts
+
+# ── Reports ──────────────────────────────────────────────────────
+reports/
+*.pdf
+!download/donscan/backend/app/reporting/*.py
+
+# ── Misc ─────────────────────────────────────────────────────────
+.vercel
+.claude
+.z-ai-config
+.zscripts/
+/skills/
+local-*
 test
 prompt
-
-server.log
-# Skills directory
-/skills/
+mini-services/

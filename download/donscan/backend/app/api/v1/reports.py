@@ -73,6 +73,16 @@ async def create_report(
             from app.reporting.pdf_generator import PDFReportGenerator
             generator = PDFReportGenerator()
             file_path = await generator.generate(scan_id=request.scan_id, report_id=report.id, db=db)
+        elif request.format == "md":
+            # Markdown format - generate as JSON with markdown extension
+            from app.reporting.json_generator import JSONReportGenerator
+            generator = JSONReportGenerator()
+            file_path = await generator.generate(scan_id=request.scan_id, report_id=report.id, db=db)
+            # Rename to .md extension
+            import os
+            md_path = file_path.rsplit(".", 1)[0] + ".md"
+            os.rename(file_path, md_path)
+            file_path = md_path
         else:
             from app.reporting.json_generator import JSONReportGenerator
             generator = JSONReportGenerator()

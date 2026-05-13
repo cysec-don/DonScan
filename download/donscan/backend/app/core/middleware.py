@@ -59,18 +59,17 @@ class SecurityHeadersMiddleware(BaseHTTPMiddleware):
 
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["X-Frame-Options"] = "DENY"
-        response.headers["X-XSS-Protection"] = "1; mode=block"
         response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
         response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
         response.headers["Content-Security-Policy"] = (
             "default-src 'self'; "
-            "script-src 'self' 'unsafe-inline'; "
+            "script-src 'self'; "
             "style-src 'self' 'unsafe-inline'; "
             "img-src 'self' data:; "
             "font-src 'self'"
         )
-        # DonScan creator credit in headers
-        response.headers["X-Powered-By"] = "DonScan"
-        response.headers["X-Creator"] = f"{settings.APP_CREATOR} | {settings.APP_CONTACT}"
+        # Creator attribution in response headers
+        if settings.DEBUG:
+            response.headers["X-Powered-By"] = "DonScan"
 
         return response

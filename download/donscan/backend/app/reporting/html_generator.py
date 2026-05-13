@@ -6,6 +6,7 @@ Generates professional HTML vulnerability scan reports with CSS styling.
 Built by Cysec Don | cysecdon@gmail.com
 """
 
+import html as html_module
 import logging
 import os
 import uuid
@@ -111,9 +112,9 @@ class HTMLReportGenerator:
         for v in sorted(vulns, key=lambda x: x.cvss_score or 0, reverse=True):
             badge_class = f"badge-{v.severity}"
             vuln_rows += f"""<tr>
-                <td>{v.cve_id or 'N/A'}</td>
-                <td>{v.title}</td>
-                <td><span class="badge {badge_class}">{v.severity}</span></td>
+                <td>{html_module.escape(str(v.cve_id or 'N/A'))}</td>
+                <td>{html_module.escape(str(v.title))}</td>
+                <td><span class="badge {badge_class}">{html_module.escape(str(v.severity))}</span></td>
                 <td>{v.cvss_score or 'N/A'}</td>
                 <td>{'Yes' if v.exploit_available else 'No'}</td>
                 <td>{'Yes' if v.patch_available else 'No'}</td>

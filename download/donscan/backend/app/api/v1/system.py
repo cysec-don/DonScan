@@ -6,6 +6,7 @@ Health check, banner, version, and system statistics.
 Built by Cysec Don | cysecdon@gmail.com
 """
 
+import time
 from datetime import datetime, timezone
 
 from fastapi import APIRouter, Depends
@@ -14,9 +15,14 @@ from sqlalchemy import select, func
 
 from app.config import settings
 from app.core.database import get_db
+from app.core.security import require_role
+from app.models.user import User
 from app.schemas.common import APIResponse, CreatorInfo
 
 router = APIRouter()
+
+# Track application start time for uptime calculation
+APP_START_TIME = time.monotonic()
 
 
 @router.get("/health", response_model=APIResponse)
@@ -31,7 +37,7 @@ async def health_check():
         data={
             "status": "ok",
             "version": settings.APP_VERSION,
-            "uptime": datetime.now(timezone.utc).isoformat(),
+            "uptime_seconds": round(time.monotonic() - APP_START_TIME, 1),
         },
         meta=CreatorInfo().model_dump(),
     )
@@ -77,7 +83,10 @@ async def get_version():
 
 
 @router.get("/stats", response_model=APIResponse)
-async def get_system_stats(db: AsyncSession = Depends(get_db)):
+async def get_system_stats(
+    current_user: User = Depends(require_role("admin")),
+    db: AsyncSession = Depends(get_db),
+):
     """
     Returns system-wide statistics: total scans, assets, vulns, users.
     Requires admin role.

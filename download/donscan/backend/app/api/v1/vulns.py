@@ -23,6 +23,11 @@ from app.schemas.common import APIResponse, PaginatedResponse, CreatorInfo
 router = APIRouter()
 
 
+def _escape_like(value: str) -> str:
+    """Escape SQL LIKE wildcard characters in user input."""
+    return value.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+
+
 @router.get("", response_model=APIResponse)
 async def list_vulnerabilities(
     page: int = Query(1, ge=1),
@@ -42,8 +47,8 @@ async def list_vulnerabilities(
         query = query.where(Vulnerability.severity == severity)
         count_query = count_query.where(Vulnerability.severity == severity)
     if cve_id:
-        query = query.where(Vulnerability.cve_id.ilike(f"%{cve_id}%"))
-        count_query = count_query.where(Vulnerability.cve_id.ilike(f"%{cve_id}%"))
+        query = query.where(Vulnerability.cve_id.ilike(f"%{_escape_like(cve_id)}%", escape="\\"))
+        count_query = count_query.where(Vulnerability.cve_id.ilike(f"%{_escape_like(cve_id)}%", escape="\\"))
     if asset_id:
         query = query.where(Vulnerability.asset_id == asset_id)
         count_query = count_query.where(Vulnerability.asset_id == asset_id)
@@ -94,16 +99,16 @@ async def get_vulnerability_stats(
         select(func.count(Vulnerability.id)).where(Vulnerability.severity == "info")
     ) or 0
     with_exploit = await db.scalar(
-        select(func.count(Vulnerability.id)).where(Vulnerability.exploit_available == True)
+        select(func.count(Vulnerability.id)).where(Vulnerability.exploit_available.is_(True))
     ) or 0
     with_patch = await db.scalar(
-        select(func.count(Vulnerability.id)).where(Vulnerability.patch_available == True)
+        select(func.count(Vulnerability.id)).where(Vulnerability.patch_available.is_(True))
     ) or 0
     false_positives = await db.scalar(
-        select(func.count(Vulnerability.id)).where(Vulnerability.is_false_positive == True)
+        select(func.count(Vulnerability.id)).where(Vulnerability.is_false_positive.is_(True))
     ) or 0
     accepted_risks = await db.scalar(
-        select(func.count(Vulnerability.id)).where(Vulnerability.is_accepted_risk == True)
+        select(func.count(Vulnerability.id)).where(Vulnerability.is_accepted_risk.is_(True))
     ) or 0
 
     return APIResponse(
@@ -133,11 +138,12 @@ async def search_vulnerabilities(
     db: AsyncSession = Depends(get_db),
 ):
     """Full-text search across vulnerability titles, descriptions, and CVE IDs."""
+    escaped_q = _escape_like(q)
     search_filter = (
-        Vulnerability.title.ilike(f"%{q}%")
-        | Vulnerability.description.ilike(f"%{q}%")
-        | Vulnerability.cve_id.ilike(f"%{q}%")
-        | Vulnerability.affected_product.ilike(f"%{q}%")
+        Vulnerability.title.ilike(f"%{escaped_q}%", escape="\\")
+        | Vulnerability.description.ilike(f"%{escaped_q}%", escape="\\")
+        | Vulnerability.cve_id.ilike(f"%{escaped_q}%", escape="\\")
+        | Vulnerability.affected_product.ilike(f"%{escaped_q}%", escape="\\")
     )
 
     total = await db.scalar(select(func.count(Vulnerability.id)).where(search_filter))

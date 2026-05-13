@@ -114,7 +114,7 @@ async def rate_limit_check(identifier: str, limit: int, window: int) -> tuple[bo
     """
     Check rate limit for a given identifier.
     Returns (is_allowed, remaining_requests).
-    Uses sliding window counter in Redis.
+    Uses atomic INCR + EXPIRE in Redis to avoid race conditions.
     """
     client = get_redis()
     if client is None:
@@ -122,23 +122,20 @@ async def rate_limit_check(identifier: str, limit: int, window: int) -> tuple[bo
 
     key = f"ratelimit:{identifier}"
     try:
-        current = await client.get(key)
-        if current is None:
-            await client.setex(key, window, 1)
-            return True, limit - 1
-
-        current_count = int(current)
-        if current_count >= limit:
-            return False, 0
-
+        # Atomic: increment counter and set expiry if new
         pipe = client.pipeline()
         pipe.incr(key)
         pipe.ttl(key)
         results = await pipe.execute()
         new_count = results[0]
+        current_ttl = results[1]
 
-        if new_count == 1:
+        # Set expiry only on first request (TTL returns -1 if no expiry, -2 if key doesn't exist)
+        if new_count == 1 or current_ttl < 0:
             await client.expire(key, window)
+
+        if new_count > limit:
+            return False, 0
 
         return True, max(0, limit - new_count)
     except Exception as e:

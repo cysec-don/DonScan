@@ -11,7 +11,7 @@ from datetime import datetime, timezone
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy import select
+from sqlalchemy import select, func
 
 from app.config import settings
 from app.core.database import get_db
@@ -100,15 +100,15 @@ async def register(request: RegisterRequest, db: AsyncSession = Depends(get_db))
             (User.username == request.username) | (User.email == request.email)
         )
     )
-    if existing.scalar_one_or_none():
+    if existing.scalars().first():
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT,
             detail="Username or email already registered",
         )
 
     # First user becomes admin
-    user_count = await db.scalar(select(User))
-    role = "admin" if user_count is None else "viewer"
+    user_count = await db.scalar(select(func.count(User.id)))
+    role = "admin" if user_count == 0 else "viewer"
 
     user = User(
         username=request.username,

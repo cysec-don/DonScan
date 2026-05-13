@@ -14,6 +14,7 @@ from typing import Optional
 
 from cryptography import x509
 from cryptography.hazmat.backends import default_backend
+from cryptography.hazmat.primitives import hashes
 
 logger = logging.getLogger(__name__)
 
@@ -80,13 +81,12 @@ class CertificateAnalyzer:
             # Parse with cryptography library
             cert = x509.load_der_x509_certificate(der_cert, default_backend())
 
-            # Extract subject and issuer
-            if cert_dict:
-                info.subject = dict(cert_dict.get("subject", ()))
-                info.issuer = dict(cert_dict.get("issuer", ()))
-                info.serial_number = cert_dict.get("serialNumber")
-                info.not_before = self._parse_asn1_time(cert_dict.get("notBefore"))
-                info.not_after = self._parse_asn1_time(cert_dict.get("notAfter"))
+            # Extract subject and issuer from the cryptography library (more reliable than getpeercert)
+            info.subject = self._parse_cert_name(cert.subject)
+            info.issuer = self._parse_cert_name(cert.issuer)
+            info.serial_number = cert.serial_number
+            info.not_before = cert.not_valid_before_utc
+            info.not_after = cert.not_valid_after_utc
 
             # Extract SAN
             try:
@@ -155,6 +155,17 @@ class CertificateAnalyzer:
             })
 
         return info
+
+    @staticmethod
+    def _parse_cert_name(name) -> dict:
+        """Parse an x509 Name object into a dict of field→value pairs."""
+        result = {}
+        try:
+            for attr in name:
+                result[attr.oid._name] = attr.value
+        except Exception:
+            pass
+        return result
 
     @staticmethod
     def _parse_asn1_time(time_str: Optional[str]) -> Optional[datetime]:

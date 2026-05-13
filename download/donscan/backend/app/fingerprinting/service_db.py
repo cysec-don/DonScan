@@ -99,9 +99,9 @@ def match_banner(banner: str) -> list[dict]:
         match = re.search(pattern, banner, re.IGNORECASE | re.DOTALL)
         if match:
             result = dict(sig_info)
-            if "version_group" in result and result["version_group"] <= len(match.groups()):
-                result["version"] = match.group(result["version_group"])
-            del result["version_group"]
+            version_group = result.pop("version_group", None)
+            if version_group is not None and version_group <= len(match.groups()):
+                result["version"] = match.group(version_group)
             matches.append(result)
 
     return matches

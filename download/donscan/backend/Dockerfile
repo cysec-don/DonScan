@@ -4,10 +4,16 @@ LABEL maintainer="Cysec Don <cysecdon@gmail.com>"
 LABEL description="DonScan — Intelligent Vulnerability Discovery Platform"
 LABEL org.opencontainers.image.source="https://github.com/cysecdon/donscan"
 
-# System dependencies
+# System dependencies (including weasyprint and nmap requirements)
 RUN apt-get update && apt-get install -y --no-install-recommends \
     gcc \
     libpq-dev \
+    nmap \
+    libpango-1.0-0 \
+    libharfbuzz0b \
+    libpangoft2-1.0-0 \
+    libffi-dev \
+    shared-mime-info \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
@@ -29,5 +35,5 @@ EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=5s --retries=3 \
     CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/system/health')" || exit 1
 
-# Run the application
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "4"]
+# Run the application (single worker for async — use external process manager for scaling)
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]

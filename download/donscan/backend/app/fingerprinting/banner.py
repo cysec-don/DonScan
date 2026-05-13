@@ -23,8 +23,9 @@ PROBE_PAYLOADS = {
 }
 
 PROBE_PORTS = {
-    21: "ftp", 22: "ssh", 25: "smtp", 110: "pop3",
-    143: "imap", 993: "imaps", 995: "pop3s",
+    21: "ftp", 22: "ssh", 25: "smtp", 80: "http",
+    110: "pop3", 143: "imap", 443: "http", 8080: "http",
+    993: "imaps", 995: "pop3s",
 }
 
 

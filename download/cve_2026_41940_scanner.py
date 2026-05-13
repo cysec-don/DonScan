@@ -42,10 +42,8 @@ import re
 import time
 import json
 import argparse
-import ipaddress
 import threading
 from datetime import datetime, timezone
-from urllib.parse import urljoin, urlparse
 
 try:
     import requests
@@ -56,14 +54,14 @@ except ImportError:
     sys.exit(1)
 
 try:
-    from colorama import init, Fore, Style, Back
+    from colorama import init, Fore, Style
     init(autoreset=True)
 except ImportError:
     # Fallback: define no-op color helpers if colorama is missing
     class _F:
         def __getattr__(self, name):
             return ""
-    Fore = Style = Back = _F()
+    Fore = Style = _F()
 
 # ---------------------------------------------------------------------------
 # Constants
@@ -271,7 +269,7 @@ def build_session():
     session.mount("https://", adapter)
 
     session.headers.update({
-        "User-Agent": "cVE-2026-41940-Scanner/1.2 (Security Assessment Tool)",
+        "User-Agent": "CVE-2026-41940-Scanner/1.2 (Security Assessment Tool)",
         "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
         "Accept-Language": "en-US,en;q=0.5",
         "Connection": "close",

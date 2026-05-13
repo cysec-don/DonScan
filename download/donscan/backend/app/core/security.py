@@ -118,7 +118,11 @@ async def get_current_user(
         raise credentials_exception
 
     from app.models.user import User
-    result = await db.execute(select(User).where(User.id == uuid.UUID(user_id)))
+    try:
+        user_uuid = uuid.UUID(user_id)
+    except (ValueError, AttributeError):
+        raise credentials_exception
+    result = await db.execute(select(User).where(User.id == user_uuid))
     user = result.scalar_one_or_none()
 
     if user is None:
@@ -135,12 +139,7 @@ async def get_current_user(
 async def get_current_active_user(
     current_user: "User" = Depends(get_current_user),
 ) -> "User":
-    """Verify the current user is active."""
-    if not current_user.is_active:
-        raise HTTPException(
-            status_code=status.HTTP_403_FORBIDDEN,
-            detail="Inactive user",
-        )
+    """Return the current user (guaranteed active — get_current_user already checks)."""
     return current_user
 
 

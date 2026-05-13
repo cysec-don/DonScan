@@ -20,7 +20,6 @@ class BasePlugin(ABC):
         """Execute the plugin logic."""
         ...
 
-    @abstractmethod
     async def register(self) -> dict[str, Any]:
         """Register the plugin and return its metadata."""
         return {
@@ -62,3 +61,8 @@ class PluginRegistry:
     def unregister_plugin(cls, name: str) -> None:
         """Unregister a plugin by name."""
         cls._plugins.pop(name, None)
+
+    @classmethod
+    def clear(cls) -> None:
+        """Clear all registered plugins (useful for testing)."""
+        cls._plugins.clear()

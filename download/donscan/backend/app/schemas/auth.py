@@ -55,11 +55,9 @@ class UserResponse(DonScanBaseModel):
 
 
 class UserUpdate(DonScanBaseModel):
-    """User update data."""
+    """User update data. Role and is_active changes require admin endpoints."""
     email: Optional[EmailStr] = None
     full_name: Optional[str] = Field(None, max_length=200)
-    role: Optional[UserRole] = None
-    is_active: Optional[bool] = None
 
 
 class PasswordChange(DonScanBaseModel):

@@ -175,8 +175,11 @@ class VulnerabilityEnricher:
         try:
             from app.cve_engine.nvd_client import NVDClient
             client = NVDClient()
-            cves = await client.search_by_keyword(f"{product} {version}" if product else service)
-            return cves
+            try:
+                cves = await client.search_by_keyword(f"{product} {version}" if product else service)
+                return cves
+            finally:
+                await client.close()
         except Exception as e:
             logger.debug(f"NVD lookup failed for {product} {version}: {e}")
             return []

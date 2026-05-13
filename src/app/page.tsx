@@ -7,7 +7,7 @@
 
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import {
   Shield,
   Scan,
@@ -19,14 +19,11 @@ import {
   ChevronRight,
   Clock,
   Globe,
-  Lock,
   Zap,
   BarChart3,
-  Search,
   Bell,
   Menu,
   X,
-  ExternalLink,
   CheckCircle2,
   XCircle,
   Info,
@@ -223,8 +220,14 @@ function NewScanForm({ onScanCreated }: { onScanCreated: () => void }) {
         body: JSON.stringify({ target: target.trim(), scan_type: scanType }),
       });
       if (!res.ok) {
-        const err = await res.json();
-        throw new Error(err.detail || "Failed to create scan");
+        let errMsg = "Failed to create scan";
+        try {
+          const err = await res.json();
+          errMsg = err.detail || errMsg;
+        } catch {
+          // response body was not valid JSON
+        }
+        throw new Error(errMsg);
       }
       setTarget("");
       onScanCreated();
@@ -342,7 +345,7 @@ function RecentScans({ scans }: { scans: ScanRecord[] }) {
                         style={{ width: `${scan.progress}%` }}
                       />
                     </div>
-                    <span className="text-xs text-gray-500">{scan.progress.toFixed(0)}%</span>
+                    <span className="text-xs text-gray-500">{Number(scan.progress).toFixed(0)}%</span>
                   </div>
                 </td>
                 <td className="px-5 py-3 text-sm text-gray-500">
@@ -366,7 +369,7 @@ export default function DonScanDashboard() {
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [loading, setLoading] = useState(true);
 
-  const loadData = async () => {
+  const loadData = useCallback(async () => {
     try {
       const [statsData, scansData] = await Promise.all([
         fetchAPI<SystemStats>("/system/stats"),
@@ -430,11 +433,11 @@ export default function DonScanDashboard() {
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
 
   useEffect(() => {
     loadData();
-  }, []);
+  }, [loadData]);
 
   const vulnStats = systemStats?.vulnerabilities || {
     total: 0,

@@ -10,7 +10,7 @@ from datetime import datetime
 from typing import Optional, Any
 from uuid import UUID
 
-from pydantic import Field
+from pydantic import Field, computed_field
 
 from app.schemas.common import DonScanBaseModel, ScanStatus, ScanType
 
@@ -40,6 +40,7 @@ class ScanResponse(DonScanBaseModel):
     created_at: datetime
     updated_at: datetime
 
+    @computed_field
     @property
     def duration_seconds(self) -> Optional[float]:
         if self.started_at and self.completed_at:

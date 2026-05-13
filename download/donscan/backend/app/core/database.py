@@ -22,6 +22,8 @@ from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 from app.config import settings
 
+import logging
+
 # Naming convention for constraints (required for Alembic autogenerate)
 convention = {
     "ix": "ix_%(column_0_label)s",
@@ -93,12 +95,15 @@ def get_session_factory() -> async_sessionmaker[AsyncSession]:
 
 
 async def get_db() -> AsyncGenerator[AsyncSession, None]:
-    """FastAPI dependency that yields an async database session."""
+    """FastAPI dependency that yields an async database session.
+    
+    Note: Callers must explicitly commit() after making changes.
+    Rollback is automatic on exceptions.
+    """
     factory = get_session_factory()
     async with factory() as session:
         try:
             yield session
-            await session.commit()
         except Exception:
             await session.rollback()
             raise
@@ -106,18 +111,21 @@ async def get_db() -> AsyncGenerator[AsyncSession, None]:
 
 async def init_db() -> None:
     """Initialize the database engine and create tables if needed."""
+    # Ensure all models are imported so Base.metadata knows about them
+    import app.models  # noqa: F401
+
     engine = get_engine()
     async with engine.begin() as conn:
         # In production, use Alembic migrations instead
         await conn.run_sync(Base.metadata.create_all)
-    logger_info = f"Database initialized: {settings.DATABASE_URL.split('@')[-1]}"
-    import logging
-    logging.getLogger(__name__).info(logger_info)
+    logger = logging.getLogger(__name__)
+    logger.info("Database initialized: %s", settings.DATABASE_URL.split('@')[-1])
 
 
 async def close_db() -> None:
-    """Dispose of the database engine."""
-    global _engine
+    """Dispose of the database engine and session factory."""
+    global _engine, _session_factory
     if _engine is not None:
         await _engine.dispose()
         _engine = None
+    _session_factory = None
