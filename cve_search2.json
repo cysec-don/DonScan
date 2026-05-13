@@ -1,0 +1,92 @@
+[
+  {
+    "url": "https://www.cpanel.net/blog/security/security-update-cve-2026-41940",
+    "name": "CVE-2026-41940: Response, Actions and Next Steps - cPanel",
+    "snippet": "CVE-2026-41940 is an authentication vulnerability in cPanel & WHM's session management layer. Two separate code paths write to session files on ...",
+    "host_name": "www.cpanel.net",
+    "rank": 0,
+    "date": "May 11, 2026",
+    "favicon": ""
+  },
+  {
+    "url": "https://www.reddit.com/r/cpanel/comments/1t3gs54/eli5_what_exactly_is_the_cpanel_exploit",
+    "name": "ELI5: What Exactly is the cPanel Exploit (CVE-2026-41940 or \"Sorry",
+    "snippet": "It's basically a security vulnerability in cPanel/WHM that attackers allegedly used to gain unauthorized access to servers and deploy ransomware ...",
+    "host_name": "www.reddit.com",
+    "rank": 1,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://support.cpanel.net/hc/en-us/articles/40073787579671-Security-CVE-2026-41940-cPanel-WHM-WP2-Security-Update-04-28-2026",
+    "name": "Security: CVE-2026-41940 - cPanel & WHM / WP2 Security Update",
+    "snippet": "An authentication bypass security issue has been identified in the cPanel software (including DNSOnly) affecting all versions after 11.40.",
+    "host_name": "support.cpanel.net",
+    "rank": 2,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://labs.watchtowr.com/the-internet-is-falling-down-falling-down-falling-down-cpanel-whm-authentication-bypass-cve-2026-41940",
+    "name": "The Internet Is Falling Down, Falling Down, Falling Down (cPanel",
+    "snippet": "According to cPanel, this vulnerability affects - and we cannot stress this enough - all currently supported versions of cPanel & WHM. Not some, ...",
+    "host_name": "labs.watchtowr.com",
+    "rank": 3,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-41940",
+    "name": "CVE-2026-41940 Detail - NVD",
+    "snippet": "cPanel and WHM versions after 11.40 contain an authentication bypass vulnerability in the login flow that allows unauthenticated remote ...",
+    "host_name": "nvd.nist.gov",
+    "rank": 4,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://hadrian.io/blog/cve-2026-41940-a-critical-authentication-bypass-in-cpanel",
+    "name": "CVE-2026-41940: A Critical Authentication Bypass in cPanel",
+    "snippet": "Because this attack exploits a file-format vulnerability rather than a traditional auth flaw, detection is not straightforward. The attack ...",
+    "host_name": "hadrian.io",
+    "rank": 5,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://github.com/ynsmroztas/cPanelSniper",
+    "name": "GitHub - ynsmroztas/cPanelSniper: CVE-2026-41940",
+    "snippet": "cPanelSniper is a focused exploitation framework for CVE-2026-41940, a critical authentication bypass vulnerability affecting cPanel & WHM.",
+    "host_name": "github.com",
+    "rank": 6,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://www.helpnetsecurity.com/2026/05/04/multiple-threat-actors-actively-exploit-cpanel-vulnerability-cve-2026-41940",
+    "name": "Multiple threat actors actively exploit cPanel vulnerability (CVE-2026",
+    "snippet": "Attackers have taken advantage of CVE-2026-41940 to mass-exploit vulnerable internet-facing cPanel instances to breach servers, deface websites ...",
+    "host_name": "www.helpnetsecurity.com",
+    "rank": 7,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://www.bitsight.com/blog/critical-vulnerability-alert-cve-2026-41940-cPanel-WHM-WPSquared",
+    "name": "CVE-2026-41940 cPanel and WHM: Details, Next Steps | Bitsight",
+    "snippet": "This vulnerability allows unauthenticated remote attackers to bypass authentication mechanisms in cPanel, WHM, and WP Squared. Successful ...",
+    "host_name": "www.bitsight.com",
+    "rank": 8,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://horizon3.ai/attack-research/vulnerabilities/cve-2026-41940",
+    "name": "CVE-2026-41940 cPanel Auth Bypass Vulnerability | Horizon3.ai",
+    "snippet": "CVE-2026-41940 is a critical cPanel authentication bypass enabling unauthorized access. Learn impact, affected versions, and patch guidance.",
+    "host_name": "horizon3.ai",
+    "rank": 9,
+    "date": "",
+    "favicon": ""
+  }
+]

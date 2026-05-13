@@ -1,0 +1,92 @@
+[
+  {
+    "url": "https://support.cpanel.net/hc/en-us/articles/40073787579671-Security-CVE-2026-41940-cPanel-WHM-WP2-Security-Update-04-28-2026",
+    "name": "Security: CVE-2026-41940 - cPanel & WHM / WP2 Security Update",
+    "snippet": "Latest Article Changes:05/11/26 02:58PM CST: Updated section titles.05/07/26 06:00PM CST: Updated CL6 tier instructions.05/05/26 05:14PM...",
+    "host_name": "support.cpanel.net",
+    "rank": 0,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://www.bitsight.com/blog/critical-vulnerability-alert-cve-2026-41940-cPanel-WHM-WPSquared",
+    "name": "CVE-2026-41940 cPanel and WHM: Details, Next Steps | Bitsight",
+    "snippet": "A critical vulnerability, CVE-2026-41940, affecting cPanel, WHM, and WP Squared, is being actively exploited.",
+    "host_name": "www.bitsight.com",
+    "rank": 1,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-41940",
+    "name": "CVE-2026-41940 Detail - NVD",
+    "snippet": "WebPros cPanel & WHM and WP2 (WordPress Squared) Missing Authentication for Critical Function Vulnerability, 04/30/2026, 05/03/2026 ...",
+    "host_name": "nvd.nist.gov",
+    "rank": 2,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://www.rapid7.com/blog/post/etr-cve-2026-41940-cpanel-whm-authentication-bypass",
+    "name": "CVE-2026-41940: cPanel & WHM Authentication Bypass - Rapid7",
+    "snippet": "On April 28, 2026, a critical vulnerability affecting cPanel & WHM and WP Squared was announced. CVE-2026-41940 is an authentication bypass ...",
+    "host_name": "www.rapid7.com",
+    "rank": 3,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://www.helpnetsecurity.com/2026/04/30/cpanel-zero-day-vulnerability-cve-2026-41940-exploited",
+    "name": "cPanel zero-day exploited for months before patch release (CVE",
+    "snippet": "A critical vulnerability (CVE-2026-41940) in the cPanel control panel for managing web hosting accounts, is being exploited by attackers.",
+    "host_name": "www.helpnetsecurity.com",
+    "rank": 4,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://horizon3.ai/attack-research/vulnerabilities/cve-2026-41940",
+    "name": "CVE-2026-41940 cPanel Auth Bypass Vulnerability | Horizon3.ai",
+    "snippet": "CVE-2026-41940 is a critical cPanel authentication bypass enabling unauthorized access. Learn impact, affected versions, and patch guidance.",
+    "host_name": "horizon3.ai",
+    "rank": 5,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://hadrian.io/blog/cve-2026-41940-a-critical-authentication-bypass-in-cpanel",
+    "name": "CVE-2026-41940: A Critical Authentication Bypass in cPanel",
+    "snippet": "cPanel disclosed a critical authentication bypass vulnerability in all currently supported versions on April 28, 2026. The vulnerability ...",
+    "host_name": "hadrian.io",
+    "rank": 6,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://success.trendmicro.com/en-US/solution/KA-0023294",
+    "name": "Critical Authentication Bypass in cPanel & WHM (CVE-2026-41940)",
+    "snippet": "Complete takeover of the WHM administrative interface with root privileges; Access to all hosted cPanel accounts on the affected server ...",
+    "host_name": "success.trendmicro.com",
+    "rank": 7,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://integsec.com/blog/cve-2026-41940-cpanel-whm-authentication-bypass-what-it-means-for-your-business-and-how-to-respond",
+    "name": "CVE-2026-41940: cPanel & WHM Authentication Bypass - IntegSec",
+    "snippet": "Meta Description: CVE-2026-41940 enables attackers to bypass cPanel & WHM authentication, risking server control for 1.5M+ exposed instances ...",
+    "host_name": "integsec.com",
+    "rank": 8,
+    "date": "May 6, 2026",
+    "favicon": ""
+  },
+  {
+    "url": "https://www.reddit.com/r/cpanel/comments/1t3gs54/eli5_what_exactly_is_the_cpanel_exploit",
+    "name": "ELI5: What Exactly is the cPanel Exploit (CVE-2026-41940 or \"Sorry",
+    "snippet": "Can someone with a technical background help me understand why this is such a big deal? My IT admin is panicking and is unable to explain ...",
+    "host_name": "www.reddit.com",
+    "rank": 9,
+    "date": "",
+    "favicon": ""
+  }
+]
